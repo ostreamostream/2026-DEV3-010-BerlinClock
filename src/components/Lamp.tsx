@@ -5,5 +5,5 @@ interface LampProps {
 }
 
 export function Lamp({ state }: LampProps) {
-  return null;
+  return <span aria-label={state} />;
 }
