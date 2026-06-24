@@ -1,13 +1,56 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { TimeConverter } from '../containers/TimeConverter';
+import { useCurrentTime } from '../hooks/useCurrentTime';
+
+vi.mock('../hooks/useCurrentTime');
+vi.mock('../containers/BerlinClock', () => ({
+  BerlinClock: ({ enabled }: { enabled: boolean }) => (
+    <div data-testid="berlin-clock">{enabled ? 'enabled' : 'disabled'}</div>
+  ),
+}));
+vi.mock('../containers/DigitalClock', () => ({
+  DigitalClock: ({ enabled, currentTime, onTimeChange }: { enabled: boolean; currentTime: Date; onTimeChange: (d: Date) => void }) => (
+    <div data-testid="digital-clock-wrapper">
+      <span data-testid="digital-clock-time">{currentTime.toISOString()}</span>
+      <button data-testid="set-time" onClick={() => onTimeChange(new Date(2025,0,1,12,0,0))}>
+        Set time
+      </button>
+      {!enabled && <span data-testid="disabled-indicator">disabled</span>}
+    </div>
+  ),
+}));
+
+const mockedUseCurrentTime = vi.mocked(useCurrentTime);
 
 describe('TimeConverter', () => {
-  it('renders the toggle checkbox', () => {
-    render(<TimeConverter />);
-    expect(screen.getByRole('checkbox')).toBeInTheDocument();
+  const setCurrentTimeMock = vi.fn();
+  const baseDate = new Date(2025, 0, 1, 14, 30, 15);
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockedUseCurrentTime.mockReturnValue({
+      currentTime: baseDate,
+      setCurrentTime: setCurrentTimeMock,
+    });
   });
-  it('disables clocks when checkbox is checked', () => {
+
+  it('renders the checkbox, BerlinClock, and DigitalClock', () => {
     render(<TimeConverter />);
-    // TODO
+    expect(screen.getByTestId('use-system-time')).toBeInTheDocument();
+    expect(screen.getByTestId('berlin-clock')).toHaveTextContent('enabled');
+    expect(screen.getByTestId('digital-clock-wrapper')).toBeInTheDocument();
+  });
+
+  it('disables both clocks when checkbox is checked', () => {
+    render(<TimeConverter />);
+    fireEvent.click(screen.getByTestId('use-system-time'));
+    expect(screen.getByTestId('berlin-clock')).toHaveTextContent('disabled');
+    expect(screen.getByTestId('disabled-indicator')).toBeInTheDocument();
+  });
+
+  it('calls setCurrentTime when DigitalClock triggers onTimeChange', () => {
+    render(<TimeConverter />);
+    fireEvent.click(screen.getByTestId('set-time'));
+    expect(setCurrentTimeMock).toHaveBeenCalledWith(new Date(2025, 0, 1, 12, 0, 0));
   });
 });
