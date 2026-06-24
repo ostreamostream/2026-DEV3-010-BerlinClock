@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { dateToDigital, digitalToDate } from '../utils';
+import { useState } from "react";
+import { dateToDigital, digitalToDate } from "../utils";
 
 interface DigitalClockProps {
   enabled: boolean;
@@ -7,7 +7,11 @@ interface DigitalClockProps {
   onTimeChange: (time: Date) => void;
 }
 
-export function DigitalClock({ enabled, currentTime, onTimeChange }: DigitalClockProps) {
+export function DigitalClock({
+  enabled,
+  currentTime,
+  onTimeChange,
+}: DigitalClockProps) {
   const [inputValue, setInputValue] = useState(dateToDigital(currentTime));
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

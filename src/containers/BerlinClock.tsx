@@ -12,8 +12,11 @@ export function BerlinClock({ enabled, clock }: BerlinClockProps) {
 
   return (
     <div>
-      <div data-testid="seconds-row">
-        <Lamp state={clock.secondsRow[0]} id="seconds-lamp" />
+      <div
+        data-testid="seconds-row"
+        style={{ display: "flex", gap: 2, marginBottom: 5 }}
+      >
+        <Lamp state={clock.secondsRow[0]} id="seconds-lamp" variant="alone" />
       </div>
       <LampLine states={clock.fiveHours} rowTestId="five-hours-row" />
       <LampLine states={clock.oneHour} rowTestId="single-hours-row" />

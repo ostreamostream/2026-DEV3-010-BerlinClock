@@ -1,13 +1,13 @@
-import type { BerlinClock } from '../types';
-import { LampState } from '../types';
+import type { BerlinClock } from "../types";
+import { LampState } from "../types";
 
 export function dateToDigital(date: Date): string {
-  const pad = (n: number) => n.toString().padStart(2, '0');
+  const pad = (n: number) => n.toString().padStart(2, "0");
   return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
 export function digitalToDate(digital: string): Date {
-  const parts = digital.split(':');
+  const parts = digital.split(":");
   if (parts.length !== 3) return new Date(NaN);
   const [h, m, s] = parts.map(Number);
   if (isNaN(h) || isNaN(m) || isNaN(s)) return new Date(NaN);
@@ -65,8 +65,7 @@ export function berlinToDate(berlin: BerlinClock): Date {
     arr.filter((s) => s === LampState.R || s === LampState.Y).length;
 
   const hours = countR(berlin.fiveHours) * 5 + countR(berlin.oneHour);
-  const minutes =
-    countYorR(berlin.fiveMinutes) * 5 + countY(berlin.oneMinute);
+  const minutes = countYorR(berlin.fiveMinutes) * 5 + countY(berlin.oneMinute);
 
   const d = new Date();
   d.setHours(hours, minutes, 0, 0);
