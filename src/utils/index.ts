@@ -1,4 +1,4 @@
-import { BerlinClock } from '../types';
+import type { BerlinClock } from '../types';
 
 export function dateToDigital(date: Date): string {
   // returns "HH:mm:ss"
