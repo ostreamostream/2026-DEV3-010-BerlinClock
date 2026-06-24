@@ -2,8 +2,9 @@ import { LampState } from '../types';
 
 interface LampProps {
   state: LampState;
+  id?: string;
 }
 
-export function Lamp({ state }: LampProps) {
-  return <span aria-label={state} />;
+export function Lamp({ state, id }: LampProps) {
+  return <span data-testid={id} aria-label={state} />;
 }

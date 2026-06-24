@@ -1,49 +1,24 @@
-import { useState } from 'react';
-import { Lamp } from '../components/Lamp';
-import { LampLine } from '../components/LampLine';
-import { useCurrentTime } from '../hooks/useCurrentTime';
-import { dateToBerlin } from '../utils';
+import { Lamp } from "../components/Lamp";
+import { LampLine } from "../components/LampLine";
+import type { BerlinClock as BerlinClockType } from "../types";
 
 interface BerlinClockProps {
   enabled: boolean;
+  clock: BerlinClockType;
 }
 
-export function BerlinClock({ enabled }: BerlinClockProps) {
-  const { currentTime } = useCurrentTime();
-  const berlin = dateToBerlin(currentTime);
-
+export function BerlinClock({ enabled, clock }: BerlinClockProps) {
   if (!enabled) return null;
 
   return (
     <div>
-      {/* Seconds lamp */}
-      <div data-testid="seconds-lamp">
-        {berlin.secondsRow.length > 0 && (
-          <span data-testid="lamp-0" aria-label={berlin.secondsRow[0]}>
-            {/* optional visual */}
-          </span>
-        )}
+      <div data-testid="seconds-row">
+        <Lamp state={clock.secondsRow[0]} id="seconds-lamp" />
       </div>
-
-      {/* Five hours row */}
-      <div data-testid="five-hours-row">
-        <LampLine states={berlin.fiveHours} />
-      </div>
-
-      {/* Single hours row */}
-      <div data-testid="single-hours-row">
-        <LampLine states={berlin.oneHour} />
-      </div>
-
-      {/* Five minutes row */}
-      <div data-testid="five-minutes-row">
-        <LampLine states={berlin.fiveMinutes} />
-      </div>
-
-      {/* Single minutes row */}
-      <div data-testid="single-minutes-row">
-        <LampLine states={berlin.oneMinute} />
-      </div>
+      <LampLine states={clock.fiveHours} rowTestId="five-hours-row" />
+      <LampLine states={clock.oneHour} rowTestId="single-hours-row" />
+      <LampLine states={clock.fiveMinutes} rowTestId="five-minutes-row" />
+      <LampLine states={clock.oneMinute} rowTestId="single-minutes-row" />
     </div>
   );
 }

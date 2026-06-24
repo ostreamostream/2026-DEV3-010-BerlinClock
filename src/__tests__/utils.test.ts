@@ -106,7 +106,7 @@ describe('Utils', () => {
         fiveMinutes: [
           LampState.Y, LampState.Y, LampState.R,
           LampState.Y, LampState.Y, LampState.R,
-          LampState.Y, LampState.Y, LampState.O,
+          LampState.O, LampState.O, LampState.O,
           LampState.O, LampState.O,
         ],
         oneMinute: [LampState.Y, LampState.Y, LampState.Y, LampState.Y],
