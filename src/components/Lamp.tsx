@@ -14,23 +14,17 @@ function getBackgroundColor(state: LampState): string {
 }
 
 function getBorderRadius(variant?: LampProps["variant"]): string {
-  switch (variant) {
-    case "alone":
-      return "50%";
-    case "first":
-      return "50% 0 0 50%";
-    case "last":
-      return "0 50% 50% 0";
-    default:
-      return "0";
-  }
+  if (variant === "alone") return "50%";
+  if (variant === "first") return "16px 0 0 16px";
+  if (variant === "last") return "0 16px 16px 0";
+  return "0";
 }
 
 export function Lamp({ state, id, variant }: LampProps) {
   const style: React.CSSProperties = {
-    display: "inline-block",
-    width: 20,
-    height: 20,
+    display: "block",
+    width: variant === "alone" ? 50 : "100%",
+    height: 50,
     backgroundColor: getBackgroundColor(state),
     borderRadius: getBorderRadius(variant),
     margin: 1,

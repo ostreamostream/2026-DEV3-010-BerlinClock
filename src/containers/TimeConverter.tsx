@@ -19,6 +19,12 @@ export function TimeConverter() {
 
   return (
     <div>
+      <BerlinClock enabled={true} clock={berlinClock} />
+      <DigitalClock
+        currentTime={currentTime}
+        onTimeChange={setCurrentTime}
+        disabled={useSystemTime}
+      />
       <label>
         <input
           type="checkbox"
@@ -33,12 +39,6 @@ export function TimeConverter() {
         />
         Use system time
       </label>
-      <BerlinClock enabled={true} clock={berlinClock} />
-      <DigitalClock
-        currentTime={currentTime}
-        onTimeChange={setCurrentTime}
-        disabled={useSystemTime}
-      />
     </div>
   );
 }

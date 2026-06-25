@@ -11,7 +11,7 @@ export function LampLine({ states, rowTestId }: LampLineProps) {
   return (
     <div
       data-testid={rowTestId ?? "lamp-line"}
-      style={{ display: "flex", gap: 2, marginBottom: 5 }}
+      style={{ display: "flex", marginBottom: 10, width: "100%", justifyContent: "space-evenly" }}
     >
       {states.map((state, index) => {
         let variant: "alone" | "first" | "last" | "middle" | undefined;
@@ -25,12 +25,16 @@ export function LampLine({ states, rowTestId }: LampLineProps) {
           variant = "middle";
         }
         return (
-          <Lamp
+          <div
             key={index}
-            state={state}
-            id={`lamp-${index}`}
-            variant={variant}
-          />
+            style={{ flex: 1, display: "flex" }}
+          >
+            <Lamp
+              state={state}
+              id={`lamp-${index}`}
+              variant={variant}
+            />
+          </div>
         );
       })}
     </div>
