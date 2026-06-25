@@ -13,13 +13,21 @@ vi.mock("../containers/DigitalClock", () => ({
     enabled,
     currentTime,
     onTimeChange,
+    disabled = false,
   }: {
     enabled: boolean;
     currentTime: Date;
     onTimeChange: (d: Date) => void;
+    disabled?: boolean;
   }) => (
     <div data-testid="digital-clock-wrapper">
       <span data-testid="digital-clock-time">{currentTime.toISOString()}</span>
+      <input
+        data-testid="time-input"
+        disabled={disabled}
+        value=""
+        onChange={() => {}}
+      />
       <button
         data-testid="set-time"
         onClick={() => onTimeChange(new Date(2025, 0, 1, 12, 0, 0))}
@@ -52,11 +60,16 @@ describe("TimeConverter", () => {
     expect(screen.getByTestId("digital-clock-wrapper")).toBeInTheDocument();
   });
 
-  it("disables both clocks when checkbox is checked", () => {
+  it("disables the digital clock input when checkbox is checked", () => {
     render(<TimeConverter />);
+    // Initially the input is enabled
+    expect(screen.getByTestId("time-input")).not.toBeDisabled();
+    // Click the checkbox
     fireEvent.click(screen.getByTestId("use-system-time"));
-    expect(screen.getByTestId("berlin-clock")).toHaveTextContent("disabled");
-    expect(screen.getByTestId("disabled-indicator")).toBeInTheDocument();
+    // Now the input should be disabled
+    expect(screen.getByTestId("time-input")).toBeDisabled();
+    // But the BerlinClock still appears enabled (no "disabled" text)
+    expect(screen.getByTestId("berlin-clock")).toHaveTextContent("enabled");
   });
 
   it("calls setCurrentTime when DigitalClock triggers onTimeChange", () => {
