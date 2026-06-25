@@ -17,7 +17,12 @@ export function TimeConverter() {
           type="checkbox"
           data-testid="use-system-time"
           checked={useSystemTime}
-          onChange={(e) => setUseSystemTime(e.target.checked)}
+          onChange={(e) => {
+            setUseSystemTime(e.target.checked);
+            if (e.target.checked) {
+              setCurrentTime(new Date());
+            }
+          }}
         />
         Use system time
       </label>
