@@ -21,6 +21,7 @@ export function TimeConverter() {
     <div className="time-converter">
       <BerlinClock enabled={true} clock={berlinClock} />
       <DigitalClock
+        key={useSystemTime ? "system" : "manual"}
         currentTime={currentTime}
         onTimeChange={setCurrentTime}
         disabled={useSystemTime}

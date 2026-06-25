@@ -8,6 +8,11 @@ describe("Berlin Clock", () => {
   });
 
   const enterTime = (time: string) => {
+    cy.get('[data-testid="use-system-time"]').then(($checkbox) => {
+      if ($checkbox.is(":checked")) {
+        cy.wrap($checkbox).uncheck();
+      }
+    });
     cy.get('[data-testid="time-input"]').clear().type(time).type("{enter}");
   };
 
@@ -245,6 +250,16 @@ describe("Berlin Clock", () => {
         "aria-label",
         "Y",
       );
+    });
+    it("should re-sync digital clock to system time after editing and re-enabling", () => {
+      const now = new Date(2025, 0, 1, 14, 30, 0);
+      cy.clock(now);
+      cy.visit("/");
+      cy.get('[data-testid="use-system-time"]').uncheck();
+      cy.get('[data-testid="time-input"]').clear().type("12:00:00");
+      cy.get('[data-testid="use-system-time"]').check();
+      cy.get('[data-testid="time-input"]').should("have.value", "14:30:00");
+      cy.get('[data-testid="time-input"]').should("be.disabled");
     });
   });
 });
