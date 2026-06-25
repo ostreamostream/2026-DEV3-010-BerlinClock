@@ -120,4 +120,19 @@ code {
 
 .clock-container input {
   font-family: inherit;
+  border: none;
+  outline: none;
+  display: block;
+  width: 100%;
+  height: 50px;
+  font-size: 28px;
+  text-align: center;
+  margin: 16px auto;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+.time-converter > :first-child {
+  margin-top: 20px;
 }

@@ -25,7 +25,6 @@ export function DigitalClock({
 
   return (
     <div>
-      <span data-testid="digital-clock">{dateToDigital(currentTime)}</span>
       <input
         data-testid="time-input"
         type="text"
