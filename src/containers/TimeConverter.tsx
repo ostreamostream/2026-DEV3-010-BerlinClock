@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BerlinClock } from "./BerlinClock";
 import { DigitalClock } from "./DigitalClock";
 import { useCurrentTime } from "../hooks/useCurrentTime";
@@ -8,6 +8,14 @@ export function TimeConverter() {
   const { currentTime, setCurrentTime } = useCurrentTime();
   const [useSystemTime, setUseSystemTime] = useState(false);
   const berlinClock = dateToBerlin(currentTime);
+
+  useEffect(() => {
+    if (!useSystemTime) return;
+    const id = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(id);
+  }, [useSystemTime, setCurrentTime]);
 
   return (
     <div>
