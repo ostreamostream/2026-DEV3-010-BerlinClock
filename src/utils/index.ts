@@ -10,6 +10,7 @@ export function digitalToDate(digital: string): Date {
   const parts = digital.split(":");
   if (parts.length !== 3) return new Date(NaN);
   const [h, m, s] = parts.map(Number);
+  if (h > 24 || m > 60 || s > 60) return new Date(NaN);
   if (isNaN(h) || isNaN(m) || isNaN(s)) return new Date(NaN);
   const d = new Date();
   d.setHours(h, m, s, 0);
@@ -54,20 +55,4 @@ export function dateToBerlin(date: Date): BerlinClock {
     fiveMinutes,
     oneMinute,
   };
-}
-
-export function berlinToDate(berlin: BerlinClock): Date {
-  const countR = (arr: LampState[]) =>
-    arr.filter((s) => s === LampState.R).length;
-  const countY = (arr: LampState[]) =>
-    arr.filter((s) => s === LampState.Y).length;
-  const countYorR = (arr: LampState[]) =>
-    arr.filter((s) => s === LampState.R || s === LampState.Y).length;
-
-  const hours = countR(berlin.fiveHours) * 5 + countR(berlin.oneHour);
-  const minutes = countYorR(berlin.fiveMinutes) * 5 + countY(berlin.oneMinute);
-
-  const d = new Date();
-  d.setHours(hours, minutes, 0, 0);
-  return d;
 }

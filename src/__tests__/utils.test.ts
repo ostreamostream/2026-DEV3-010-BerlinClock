@@ -1,9 +1,4 @@
-import {
-  dateToDigital,
-  digitalToDate,
-  dateToBerlin,
-  berlinToDate,
-} from "../utils";
+import { dateToDigital, digitalToDate, dateToBerlin } from "../utils";
 import { LampState } from "../types";
 
 describe("Utils", () => {
@@ -30,6 +25,21 @@ describe("Utils", () => {
 
     it("returns an invalid date for invalid input", () => {
       const result = digitalToDate("abc");
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns an invalid date when hours exceed 24", () => {
+      const result = digitalToDate("26:00:00");
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns an invalid date when minutes exceed 60", () => {
+      const result = digitalToDate("12:64:13");
+      expect(isNaN(result.getTime())).toBe(true);
+    });
+
+    it("returns an invalid date when seconds exceed 60", () => {
+      const result = digitalToDate("12:13:64");
       expect(isNaN(result.getTime())).toBe(true);
     });
   });
@@ -147,52 +157,6 @@ describe("Utils", () => {
         LampState.Y,
         LampState.Y,
       ]);
-    });
-  });
-
-  describe("berlinToDate", () => {
-    it("roundtrips correctly: dateToBerlin then berlinToDate returns the original date (seconds floor to even)", () => {
-      const original = new Date(2025, 0, 1, 14, 30, 0);
-      const clock = dateToBerlin(original);
-      const result = berlinToDate(clock);
-      expect(result.getHours()).toBe(14);
-      expect(result.getMinutes()).toBe(30);
-      expect(result.getSeconds()).toBe(0);
-    });
-
-    it("roundtrips with odd seconds: result seconds will be zero (only parity stored)", () => {
-      const original = new Date(2025, 0, 1, 23, 59, 59);
-      const clock = dateToBerlin(original);
-      const result = berlinToDate(clock);
-      expect(result.getHours()).toBe(23);
-      expect(result.getMinutes()).toBe(59);
-      expect(result.getSeconds()).toBe(0);
-    });
-
-    it("converts a known Berlin clock to the correct time", () => {
-      const clock = {
-        secondsRow: [LampState.Y],
-        fiveHours: [LampState.R, LampState.R, LampState.O, LampState.O],
-        oneHour: [LampState.R, LampState.R, LampState.O, LampState.O],
-        fiveMinutes: [
-          LampState.Y,
-          LampState.Y,
-          LampState.R,
-          LampState.Y,
-          LampState.Y,
-          LampState.R,
-          LampState.O,
-          LampState.O,
-          LampState.O,
-          LampState.O,
-          LampState.O,
-        ],
-        oneMinute: [LampState.Y, LampState.Y, LampState.Y, LampState.Y],
-      };
-      const result = berlinToDate(clock);
-      expect(result.getHours()).toBe(12);
-      expect(result.getMinutes()).toBe(34);
-      expect(result.getSeconds()).toBe(0);
     });
   });
 });
