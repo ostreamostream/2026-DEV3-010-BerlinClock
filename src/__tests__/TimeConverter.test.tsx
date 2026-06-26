@@ -10,19 +10,18 @@ vi.mock("../containers/BerlinClock", () => ({
 }));
 vi.mock("../containers/DigitalClock", () => ({
   DigitalClock: ({
-    currentTime,
+    value,
     disabled = false,
   }: {
-    currentTime: Date;
+    value: string;
     disabled?: boolean;
   }) => {
-    const digitalTime = `${String(currentTime.getHours()).padStart(2, "0")}:${String(currentTime.getMinutes()).padStart(2, "0")}:${String(currentTime.getSeconds()).padStart(2, "0")}`;
     return (
       <div data-testid="digital-clock-wrapper">
         <input
           data-testid="time-input"
           disabled={disabled}
-          value={digitalTime}
+          value={value}
           onChange={() => {}}
         />
       </div>

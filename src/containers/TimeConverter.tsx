@@ -13,14 +13,6 @@ export function TimeConverter() {
   const [error, setError] = useState<string | null>(null);
   const berlinClock = dateToBerlin(currentTime);
 
-  // Sync display value with system time when system time is enabled
-  useEffect(() => {
-    if (useSystemTime) {
-      setDisplayValue(dateToDigital(currentTime));
-      setError(null);
-    }
-  }, [useSystemTime, currentTime]);
-
   useEffect(() => {
     if (!useSystemTime) return;
     const id = setInterval(() => {
@@ -28,6 +20,11 @@ export function TimeConverter() {
     }, 1000);
     return () => clearInterval(id);
   }, [useSystemTime, setCurrentTime]);
+
+  // When using system time, display the current time; otherwise use the manually entered value
+  const digitalDisplay = useSystemTime
+    ? dateToDigital(currentTime)
+    : displayValue;
 
   const handleValueChange = (value: string) => {
     setDisplayValue(value);
@@ -44,7 +41,7 @@ export function TimeConverter() {
     <div className="time-converter">
       <BerlinClock enabled={true} clock={berlinClock} />
       <DigitalClock
-        value={displayValue}
+        value={digitalDisplay}
         onValueChange={handleValueChange}
         error={error}
         disabled={useSystemTime}
