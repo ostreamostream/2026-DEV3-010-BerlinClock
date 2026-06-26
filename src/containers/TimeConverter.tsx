@@ -2,12 +2,24 @@ import { useState, useEffect } from "react";
 import { BerlinClock } from "./BerlinClock";
 import { DigitalClock } from "./DigitalClock";
 import { useCurrentTime } from "../hooks/useCurrentTime";
-import { dateToBerlin } from "../utils";
+import { dateToDigital, dateToBerlin, digitalToDate } from "../utils";
 
 export function TimeConverter() {
   const { currentTime, setCurrentTime } = useCurrentTime();
   const [useSystemTime, setUseSystemTime] = useState(true);
+  const [displayValue, setDisplayValue] = useState(() =>
+    dateToDigital(currentTime),
+  );
+  const [error, setError] = useState<string | null>(null);
   const berlinClock = dateToBerlin(currentTime);
+
+  // Sync display value with system time when system time is enabled
+  useEffect(() => {
+    if (useSystemTime) {
+      setDisplayValue(dateToDigital(currentTime));
+      setError(null);
+    }
+  }, [useSystemTime, currentTime]);
 
   useEffect(() => {
     if (!useSystemTime) return;
@@ -17,13 +29,24 @@ export function TimeConverter() {
     return () => clearInterval(id);
   }, [useSystemTime, setCurrentTime]);
 
+  const handleValueChange = (value: string) => {
+    setDisplayValue(value);
+    const date = digitalToDate(value);
+    if (!isNaN(date.getTime())) {
+      setError(null);
+      setCurrentTime(date);
+    } else {
+      setError("Invalid time format");
+    }
+  };
+
   return (
     <div className="time-converter">
       <BerlinClock enabled={true} clock={berlinClock} />
       <DigitalClock
-        key={useSystemTime ? "system" : "manual"}
-        currentTime={currentTime}
-        onTimeChange={setCurrentTime}
+        value={displayValue}
+        onValueChange={handleValueChange}
+        error={error}
         disabled={useSystemTime}
       />
       <label>
