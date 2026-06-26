@@ -49,7 +49,7 @@ export function TimeConverter() {
         error={error}
         disabled={useSystemTime}
       />
-      <label>
+      <label style={{ cursor: "pointer" }}>
         <input
           type="checkbox"
           data-testid="use-system-time"
@@ -60,6 +60,7 @@ export function TimeConverter() {
               setCurrentTime(new Date());
             }
           }}
+          style={{ cursor: "pointer" }}
         />
         Use system time
       </label>
