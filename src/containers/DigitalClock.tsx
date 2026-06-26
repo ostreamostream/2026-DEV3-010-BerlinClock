@@ -25,7 +25,16 @@ export function DigitalClock({
         placeholder="HH:MM:SS"
         disabled={disabled}
       />
-      {error && <p data-testid="time-error">{error}</p>}
+      <div
+        data-testid="time-error"
+        style={{
+          color: "red",
+          fontSize: "0.85em",
+          minHeight: "1.2em",
+        }}
+      >
+        {error ?? ""}
+      </div>
     </div>
   );
 }

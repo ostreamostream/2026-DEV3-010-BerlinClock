@@ -36,7 +36,7 @@ export function TimeConverter() {
       setError(null);
       setCurrentTime(date);
     } else {
-      setError("Invalid time format");
+      setError("Invalid time format. Please enter a time in format HH:MM:SS");
     }
   };
 
