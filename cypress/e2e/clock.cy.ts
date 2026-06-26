@@ -262,4 +262,41 @@ describe("Berlin Clock", () => {
       cy.get('[data-testid="time-input"]').should("be.disabled");
     });
   });
+
+  describe("Invalid Input", () => {
+    beforeEach(() => {
+      cy.visit("/");
+      cy.get('[data-testid="use-system-time"]').then(($checkbox) => {
+        if ($checkbox.is(":checked")) {
+          cy.wrap($checkbox).uncheck();
+        }
+      });
+    });
+
+    it("shows an error when typing an empty string", () => {
+      cy.get('[data-testid="time-input"]').clear().type("{enter}");
+      cy.get('[data-testid="time-error"]').should("exist");
+    });
+
+    it("shows an error when typing non‑numeric characters", () => {
+      cy.get('[data-testid="time-input"]').clear().type("abc").type("{enter}");
+      cy.get('[data-testid="time-error"]').should("exist");
+    });
+
+    it("shows an error when typing a time with a different separator", () => {
+      cy.get('[data-testid="time-input"]')
+        .clear()
+        .type("12-34-56")
+        .type("{enter}");
+      cy.get('[data-testid="time-error"]').should("exist");
+    });
+
+    it("shows an error when typing an incomplete time", () => {
+      cy.get('[data-testid="time-input"]')
+        .clear()
+        .type("12:34")
+        .type("{enter}");
+      cy.get('[data-testid="time-error"]').should("exist");
+    });
+  });
 });

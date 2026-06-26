@@ -13,13 +13,17 @@ export function DigitalClock({
   disabled = false,
 }: DigitalClockProps) {
   const [inputValue, setInputValue] = useState(dateToDigital(currentTime));
+  const [error, setError] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setInputValue(value);
     const date = digitalToDate(value);
     if (!isNaN(date.getTime())) {
+      setError(null);
       onTimeChange(date);
+    } else {
+      setError("Invalid time format");
     }
   };
 
@@ -33,6 +37,7 @@ export function DigitalClock({
         placeholder="HH:MM:SS"
         disabled={disabled}
       />
+      {error && <p data-testid="time-error">{error}</p>}
     </div>
   );
 }
